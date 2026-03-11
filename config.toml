@@ -1,0 +1,182 @@
+# rift config
+# 	docs: https://github.com/acsandmann/rift/wiki/Config
+
+[settings]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settings
+
+# Animations
+animate = false
+
+# Space activation behavior
+
+#default_disable = false
+
+# Mouse/Focus behavior
+focus_follows_mouse = true
+mouse_follows_focus = true
+mouse_hides_on_focus = true
+
+# Blacklist
+auto_focus_blacklist = []
+
+# Run commands on startup
+#run_on_start = [
+  #"rift-cli subscribe cli --event workspace_changed --command sh --args -c --args 'sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\" RIFT_WORKSPACE_ID=\"$RIFT_WORKSPACE_ID\"'",
+  #"rift-cli subscribe cli --event windows_changed --command sh --args -c --args 'sketchybar --trigger rift_windows_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\" RIFT_WINDOW_COUNT=\"$RIFT_WINDOW_COUNT\"'"
+#]
+
+# Hot reloading
+hot_reload = true
+
+[settings.layout]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingslayout
+
+# Layout settings
+# 	- traditional (i3/sway)
+# 	- bsp
+mode = "bsp"
+
+[settings.layout.stack]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingslayoutstack
+stack_offset = 40.0
+
+# Default stack orientation
+# 	- perpendicular (choose orientation perpendicular to parent split)
+# 	- same (use the same orientation as the parent split)
+# 	- horizontal / vertical (force a specific orientation)
+default_orientation = "perpendicular"
+
+# Gaps settings
+[settings.layout.gaps]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingslayoutgaps
+
+[settings.layout.gaps.outer]
+top = 5
+left = 5
+bottom = 5
+right = 5
+
+[settings.layout.gaps.inner]
+horizontal = 10
+vertical = 10
+
+# Menu bar
+[settings.ui.menu_bar]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingsuimenu_bar
+enabled = true
+show_empty = true
+mode = "all"
+active_label = "index"
+display_style = "label"
+
+[settings.ui.stack_line]
+# docs (experimental): https://github.com/acsandmann/rift/wiki/Config#settingsui
+enabled = false
+
+# Mission control
+[settings.ui.mission_control]
+enabled = false
+fade_enabled = false
+
+# Trackpad gestures
+[settings.gestures]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingsgestures
+enabled = false
+
+# Window snapping / drag-swap behavior
+[settings.window_snapping]
+# docs: https://github.com/acsandmann/rift/wiki/Config#settingswindow_snapping
+drag_swap_fraction = 0.3
+
+[virtual_workspaces]
+# docs: https://github.com/acsandmann/rift/wiki/Config#virtual_workspaces
+enabled = true
+default_workspace_count = 4
+auto_assign_windows = true
+preserve_focus_per_workspace = false
+workspace_auto_back_and_forth = true
+reapply_app_rules_on_title_change = false
+
+# Default workspace
+default_workspace = 0
+
+# Workspace names
+workspace_names = [
+	"first",
+	"second",
+	"third",
+	"fourth",
+]
+
+# Workspace rules
+# 	docs: https://github.com/acsandmann/rift/wiki/Config#workspace_rules-object-fields
+workspace_rules = [
+  #{ workspace = 2, layout = "master_stack" },
+]
+
+# App rules
+# 	docs: https://github.com/acsandmann/rift/wiki/Config#app_rules-object-fields
+# 	cmd: rift-cli query workspaces | jq -r '.[] | .windows[].bundle_id'
+app_rules = [
+	{ app_id = "com.apple.systempreferences", floating = true },
+	{ app_id = "com.apple.Photos", floating = true },
+	{ app_id = "com.apple.finder", floating = true },
+	{ app_id = "com.apple.calculator", floating = true },
+	{ app_id = "com.apple.Home", floating = true },
+	{ app_id = "com.dashlane.dashlanephonefinal", floating = true },
+]
+
+# Modifier combinations
+[modifier_combinations]
+# docs: https://github.com/acsandmann/rift/wiki/Config#modifier_combinations
+comb1 = "Alt + Shift"
+
+[keys]
+# docs: https://github.com/acsandmann/rift/wiki/Config#keys
+
+# Move focus
+"Alt + left" = { move_focus = "left" }
+"Alt + down" = { move_focus = "down" }
+"Alt + up" = { move_focus = "up" }
+"Alt + right" = { move_focus = "right" }
+
+# Move focused windows
+"comb1 + left" = { move_node = "left" }
+"comb1 + down" = { move_node = "down" }
+"comb1 + up" = { move_node = "up" }
+"comb1 + right" = { move_node = "right" }
+
+# Switch workspace
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+
+# Move focused to a workspace
+"comb1 + 1" = { move_window_to_workspace = 0 }
+"comb1 + 2" = { move_window_to_workspace = 1 }
+"comb1 + 3" = { move_window_to_workspace = 2 }
+"comb1 + 4" = { move_window_to_workspace = 3 }
+
+# Toggle stack / orientation
+"Alt + v" = "toggle_stack"
+"Alt + j" = "toggle_orientation"
+
+# Window behavior
+"Alt + Tab" = "switch_to_last_workspace"
+"comb1 + Space" = "toggle_window_floating"
+"Alt + F" = "toggle_fullscreen_within_gaps"
+"Alt + Ctrl + E" = "unjoin_windows"
+
+# Resize windows
+"Alt + R" = "resize_window_grow"
+"Alt + Shift + R" = "resize_window_shrink"
+
+# Application keybindings
+"Alt + Enter" = { exec = "open -n -a ghostty" }
+"Alt + S" = { exec = "open -n -a Safari --args -NewInstance" }
+
+# General
+"Alt + ESC" = "toggle_space_activated"
+"Alt + Ctrl + S" = "serialize"
+"Alt + Ctrl + Q" = "save_and_exit"
